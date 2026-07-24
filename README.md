@@ -2,6 +2,8 @@
 
 Tampermonkey userscript that adds a retro CRT monitor overlay to the [Hermes Agent](https://github.com/NousResearch/hermes-agent) dashboard terminal.
 
+![Screenshot](preview.png)
+
 ## Features
 
 - **4 retro CRT color themes** — Green phosphor, DOS blue, amber terminal, monochrome
