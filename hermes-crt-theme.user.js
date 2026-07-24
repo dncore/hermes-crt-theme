@@ -2,8 +2,11 @@
 // @name         Hermes Dashboard — CRT Terminal Background
 // @namespace    hermes-dashboard-crt-bg
 // @version      1.0.0
-// @description  Themed CRT overlay on xterm canvas via mix-blend-mode: screen, with sidebar theme switcher and rounded CRT corners
+// @description  Retro CRT monitor overlay for Hermes Agent dashboard — 4 phosphor themes, scanlines, curved corners, sidebar-integrated theme switcher
 // @author       dean
+// @license      MIT
+// @homepageURL  https://github.com/dncore/hermes-crt-theme
+// @supportURL   https://github.com/dncore/hermes-crt-theme/issues
 // @match        http://localhost:*/chat*
 // @match        http://127.0.0.1:*/chat*
 // @match        http://YOUR_HERMES_HOST:*/chat*
@@ -18,7 +21,7 @@
 // ║  2. Edit the @match lines to include your Hermes host    ║
 // ║     e.g. @match http://192.168.1.100:*/chat*             ║
 // ║  3. (Optional) Adjust theme colors in THEMES object      ║
-// ║  4. (Optional) Tweak CRT corner radius (CORDER variable) ║
+// ║  4. (Optional) Tweak CRT corner radius (CORNER variable) ║
 // ╚══════════════════════════════════════════════════════════╝
 (function () {
   "use strict";
