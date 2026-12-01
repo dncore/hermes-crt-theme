@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         Hermes Dashboard — CRT Terminal Background
 // @namespace    hermes-dashboard-crt-bg
-// @version      1.1.0
+// @version      1.2.0
 // @description  Retro CRT monitor overlay for Hermes Agent dashboard — 4 phosphor themes, scanlines, curved corners, sidebar-integrated theme switcher, session title in the browser tab
 // @author       dean
 // @license      MIT
 // @homepageURL  https://github.com/dncore/hermes-crt-theme
 // @supportURL   https://github.com/dncore/hermes-crt-theme/issues
+// @icon         https://cdn.jsdelivr.net/gh/dncore/hermes-crt-theme@master/icon-32.png
+// @icon64       https://cdn.jsdelivr.net/gh/dncore/hermes-crt-theme@master/icon-64.png
 // @match        http://127.0.0.1:*/chat*
 // @include      http://*.local:*/chat*
 // @grant        none
@@ -17,8 +19,9 @@
 // ║  CONFIGURATION                                           ║
 // ║                                                          ║
 // ║  1. Install in Tampermonkey / Violentmonkey              ║
-// ║  2. Edit the @match lines to include your Hermes host    ║
-// ║     e.g. @match http://192.168.1.100:*/chat*             ║
+// ║  2. Add your Hermes host with an @include line, e.g.     ║
+// ║     @include http://192.168.1.100:*/chat*                ║
+// ║     (http://*.local:*/chat* is already covered)          ║
 // ║  3. (Optional) Adjust theme colors in THEMES object      ║
 // ║  4. (Optional) Tweak CRT corner radius (CORNER variable) ║
 // ╚══════════════════════════════════════════════════════════╝
