@@ -1,15 +1,14 @@
 // ==UserScript==
 // @name         Hermes Dashboard — CRT Terminal Background
 // @namespace    hermes-dashboard-crt-bg
-// @version      1.0.0
-// @description  Retro CRT monitor overlay for Hermes Agent dashboard — 4 phosphor themes, scanlines, curved corners, sidebar-integrated theme switcher
+// @version      1.1.0
+// @description  Retro CRT monitor overlay for Hermes Agent dashboard — 4 phosphor themes, scanlines, curved corners, sidebar-integrated theme switcher, session title in the browser tab
 // @author       dean
 // @license      MIT
 // @homepageURL  https://github.com/dncore/hermes-crt-theme
 // @supportURL   https://github.com/dncore/hermes-crt-theme/issues
-// @match        http://localhost:*/chat*
 // @match        http://127.0.0.1:*/chat*
-// @match        http://YOUR_HERMES_HOST:*/chat*
+// @include      http://*.local:*/chat*
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
@@ -30,6 +29,33 @@
 
   // ── CRT 曲角半径 ──
   var CORNER = "24px";
+
+  // ── 浏览器标签页标题 ──
+  // Hermes 把 session title 渲染在页面顶栏的 h1 中；监听它即可同时覆盖
+  // “resume 时 REST 拉取标题” 和 “新会话 session.info 实时推送标题” 两条路径。
+  // 设为 "" 可只显示 session title，不追加后缀。
+  var TAB_TITLE_SUFFIX = " · Hermes";
+  var BASE_TITLE = document.title;
+
+  function isChatRoute() {
+    return /(^|\/)chat\/?$/.test(window.location.pathname);
+  }
+
+  function syncTabTitle() {
+    if (!isChatRoute()) {
+      if (document.title !== BASE_TITLE) document.title = BASE_TITLE;
+      return;
+    }
+
+    var heading = document.querySelector('header[role="banner"] h1');
+    var sessionTitle =
+      heading && heading.textContent
+        ? heading.textContent.replace(/\s+/g, " ").trim()
+        : "";
+    var nextTitle = sessionTitle ? sessionTitle + TAB_TITLE_SUFFIX : BASE_TITLE;
+
+    if (document.title !== nextTitle) document.title = nextTitle;
+  }
 
   // ── 主题定义 ──
   var THEMES = {
@@ -193,6 +219,7 @@
   function tryInject() {
     injectOverlay();
     injectThemeSwitcher();
+    syncTabTitle();
   }
 
   setTimeout(tryInject, 800);
@@ -202,6 +229,7 @@
     if (observerDebounce) return;
     observerDebounce = setTimeout(function () {
       observerDebounce = null;
+      syncTabTitle();
       if (!document.getElementById("hermes-crt-overlay")) injectOverlay();
       if (!document.getElementById("hermes-crt-switcher")) injectThemeSwitcher();
     }, 200);

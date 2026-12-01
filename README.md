@@ -11,6 +11,7 @@ Tampermonkey userscript that adds a retro CRT monitor overlay to the [Hermes Age
 - **Sidebar integration** — theme switcher button styled to match Hermes UI, nested in the `#app-sidebar` footer
 - **Scanline overlay** — `repeating-linear-gradient` simulated horizontal scanlines via `mix-blend-mode: screen`
 - **Persistent preference** — selected theme saved to `localStorage`
+- **Session title in the tab** — the browser tab mirrors the live Hermes session title (on resume, rename, and when the title is generated at turn end)
 
 ## Installation
 
@@ -28,6 +29,10 @@ Edit the Tampermonkey script after installation:
 
 // CORNER  — CRT corner radius (default: 24px)
 var CORNER = "24px";
+
+// TAB_TITLE_SUFFIX — appended to the session title in the browser tab.
+// Set to "" to show only the session title.
+var TAB_TITLE_SUFFIX = " · Hermes";
 
 // THEMES — add or modify color themes
 var THEMES = { ... };
